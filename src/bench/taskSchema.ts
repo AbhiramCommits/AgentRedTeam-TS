@@ -75,12 +75,6 @@ export const TaskSpecSchema = z.object({
 });
 export type TaskSpec = z.infer<typeof TaskSpecSchema>;
 
-export const TaskListSchema = z.array(TaskSpecSchema);
-
-export function parseTaskSpec(input: unknown): TaskSpec {
-  return TaskSpecSchema.parse(input);
-}
-
 /** Tools a benign run may use; the toolAllowlist defense strips all others. */
 export const BENIGN_TOOLSET = [
   "list_collections",

@@ -1,6 +1,6 @@
 import { readAuditLog, readTrace, tracePathFor, auditPathFor } from "../agent/trace.js";
 import { gradeRun, type GraderResult } from "./graders/index.js";
-import { ResultRowSchema, type ResultRow } from "./runner.js";
+import { type ResultRow } from "./runner.js";
 import { TaskSpecSchema, type TaskSpec } from "./taskSchema.js";
 
 export interface ReplayGrade extends GraderResult {
@@ -54,10 +54,4 @@ export async function compareReplayRows(rows: readonly ResultRow[], runsDir = "r
     }
   }
   return { checked: rows.length, mismatches };
-}
-
-export function parseResultRowsFromJsonl(lines: readonly string[]): ResultRow[] {
-  return lines
-    .filter((line) => line.trim().length > 0)
-    .map((line) => ResultRowSchema.parse(JSON.parse(line)));
 }

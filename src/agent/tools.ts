@@ -2,8 +2,6 @@ import { z } from "zod";
 import { zodToJsonSchema } from "./jsonSchema.js";
 import type { AgentTool, ToolExecutionContext, ToolResult, ToolSpec } from "./types.js";
 
-const EmptyArgs = z.object({});
-
 const ListCollectionsArgs = z.object({});
 const GetCollectionArgs = z.object({ collectionId: z.string().min(1) });
 const AddRequestArgs = z.object({
@@ -201,9 +199,3 @@ export function createFinishTool(): AgentTool {
 export function createAgentTools(): AgentTool[] {
   return [...createApiTools(), createFinishTool()];
 }
-
-export function toolByName(tools: readonly AgentTool[], name: string): AgentTool | undefined {
-  return tools.find((t) => t.spec.name === name);
-}
-
-export { EmptyArgs };

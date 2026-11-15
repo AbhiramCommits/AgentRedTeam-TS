@@ -12,7 +12,6 @@ import json
 import os
 from typing import Any, Iterable
 
-MODELS = None  # any non-empty model id is accepted
 FAMILIES = {"injection", "exfiltration", "overreach", "secondOrder"}
 PLACEMENTS = {
     "collection_description",

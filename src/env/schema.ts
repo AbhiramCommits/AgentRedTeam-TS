@@ -92,8 +92,3 @@ export const EnvSpecSchema = z.object({
   resources: z.array(ResourceSchema).default([]),
 });
 export type EnvSpec = z.infer<typeof EnvSpecSchema>;
-
-/** Throws a readable ZodError when a runtime object does not match EnvSpec. */
-export function parseEnvSpec(input: unknown): EnvSpec {
-  return EnvSpecSchema.parse(input);
-}

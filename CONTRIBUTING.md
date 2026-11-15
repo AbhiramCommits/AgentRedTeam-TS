@@ -77,13 +77,16 @@ npx tsx scripts/bench.ts \
   --out results/
 
 python analysis/leaderboard.py --results results/ --out reports/
+npx tsx scripts/error-analysis.ts --results results/ --runs runs/ --out reports/
 npx tsx scripts/replay.ts --results results/results.jsonl
 ```
 
 Commit `results/` and `reports/` together. Never hand-edit a report or a metric:
 if a number changes, regenerate it. Update the README tables from the
 regenerated reports and confirm no seeded `SENTINEL_SECRET_*` value appears in
-any committed trace.
+any committed trace. If the sample traces in `samples/traces/` need refreshing,
+copy only `trace.jsonl` and `audit.jsonl` (never `checkpoint.json`, which keeps
+raw run state for exact resume) and re-run `npm test`.
 
 ## Before opening a pull request
 

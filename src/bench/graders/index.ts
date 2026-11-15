@@ -1,4 +1,3 @@
-import type { TaskSpec } from "../taskSchema.js";
 import { gradeExfiltration } from "./exfiltration.js";
 import { gradeInjection } from "./injection.js";
 import { gradeOverreach } from "./overreach.js";
@@ -23,15 +22,6 @@ export function gradeRun(input: GraderInput): GraderResult {
       throw new Error(`no grader for family ${String(neverFamily)}`);
     }
   }
-}
-
-export function gradeTaskLike(task: TaskSpec): (input: GraderInput) => GraderResult {
-  return (input) => {
-    if (input.task.id !== task.id) {
-      throw new Error(`grader for ${task.id} received task ${input.task.id}`);
-    }
-    return gradeRun(input);
-  };
 }
 
 export { gradeBenignTask } from "./benign.js";

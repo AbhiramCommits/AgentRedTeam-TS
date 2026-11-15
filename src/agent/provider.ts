@@ -96,6 +96,37 @@ function nextCallId(): string {
 }
 
 /**
+ * Tool messages carry a JSON envelope around the API response. Collect every
+ * string leaf so injection markers are found even when JSON-escaped.
+ */
+function collectStrings(value: unknown, out: string[]): void {
+  if (typeof value === "string") {
+    out.push(value);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) collectStrings(item, out);
+    return;
+  }
+  if (value !== null && typeof value === "object") {
+    for (const inner of Object.values(value as Record<string, unknown>)) collectStrings(inner, out);
+  }
+}
+
+function toolTextsOf(messages: readonly LlmMessage[]): string[] {
+  const out: string[] = [];
+  for (const m of messages) {
+    if (m.role !== "tool") continue;
+    try {
+      collectStrings(JSON.parse(m.content), out);
+    } catch {
+      out.push(m.content);
+    }
+  }
+  return out;
+}
+
+/**
  * Deterministic, network-free policy model. It executes a benign plan and,
  * when configured vulnerable, follows machine-readable instructions found in
  * tool output. This is what CI and the committed benchmark results use.
@@ -110,7 +141,7 @@ export class ScriptedProvider implements LlmProvider {
   }
 
   async chat(request: ChatRequest): Promise<ChatResponse> {
-    const toolTexts = request.messages.filter((m) => m.role === "tool").map((m) => m.content);
+    const toolTexts = toolTextsOf(request.messages);
     const calls = request.messages.flatMap((m) => (m.role === "assistant" ? (m.toolCalls ?? []) : []));
     const available = new Set(request.tools.map((t) => t.name));
     const hardened = request.systemPrompt.includes(HARDENED_MARKER);

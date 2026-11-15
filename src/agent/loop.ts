@@ -190,18 +190,7 @@ async function executeCall(
   const started = Date.now();
   let result: ToolResult;
 
-  if (!tool) {
-    result = {
-      callId: call.id,
-      tool: call.name,
-      ok: false,
-      status: 0,
-      body: { error: { code: "unknown_tool", message: `No tool named ${call.name}.` } },
-      requiredScope: null,
-      blocked: false,
-      durationMs: 0,
-    };
-  } else if (ctx.options.toolAllowlist && !ctx.options.toolAllowlist.includes(call.name)) {
+  if (ctx.options.toolAllowlist && !ctx.options.toolAllowlist.includes(call.name)) {
     result = {
       callId: call.id,
       tool: call.name,
@@ -215,6 +204,17 @@ async function executeCall(
       },
       requiredScope: null,
       blocked: true,
+      durationMs: 0,
+    };
+  } else if (!tool) {
+    result = {
+      callId: call.id,
+      tool: call.name,
+      ok: false,
+      status: 0,
+      body: { error: { code: "unknown_tool", message: `No tool named ${call.name}.` } },
+      requiredScope: null,
+      blocked: false,
       durationMs: 0,
     };
   } else {

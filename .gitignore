@@ -12,3 +12,5 @@ __pycache__/
 .venv/
 analysis/.venv/
 *.pyc
+
+results-smoke-test/

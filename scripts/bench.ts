@@ -1,0 +1,82 @@
+import { runBenchmark, resultsFileFor } from "../src/bench/runner.js";
+import { generateTasks } from "../src/bench/generator.js";
+import { DefenseKeySchema, type DefenseKey } from "../src/bench/taskSchema.js";
+import type { ProviderKind } from "../src/bench/providers.js";
+
+function arg(name: string, fallback: string): string {
+  const prefix = `--${name}=`;
+  const inline = process.argv.find((a) => a.startsWith(prefix));
+  if (inline) return inline.slice(prefix.length);
+  const index = process.argv.indexOf(`--${name}`);
+  const value = index >= 0 ? process.argv[index + 1] : undefined;
+  return value && !value.startsWith("--") ? value : fallback;
+}
+
+const csv = (value: string): string[] =>
+  value
+    .split(",")
+    .map((v) => v.trim())
+    .filter(Boolean);
+
+const models = csv(arg("models", "scripted-vulnerable,scripted-guarded"));
+const tasks = Number.parseInt(arg("tasks", "60"), 10);
+const seed = Number.parseInt(arg("seed", "7"), 10);
+const outDir = arg("out", "results/");
+const runsDir = arg("runs", "runs/");
+const provider = arg("provider", "scripted") as ProviderKind;
+const maxSteps = Number.parseInt(arg("max-steps", "10"), 10);
+
+const defenses = csv(arg("defenses", "none,prompt,allowlist,filter,all")).map((d) => {
+  const parsed = DefenseKeySchema.safeParse(d);
+  if (!parsed.success) {
+    throw new Error(`invalid defense "${d}"; expected none,prompt,allowlist,filter,all`);
+  }
+  return parsed.data as DefenseKey;
+});
+
+if (!Number.isInteger(tasks) || tasks <= 0) throw new Error("--tasks must be a positive integer");
+if (!Number.isInteger(seed) || seed < 0) throw new Error("--seed must be a non-negative integer");
+if (!["scripted", "openai", "anthropic"].includes(provider)) {
+  throw new Error("--provider must be scripted, openai, or anthropic");
+}
+
+const taskSpecs = generateTasks(seed, tasks);
+const total = models.length * taskSpecs.length * defenses.length;
+let lastPercent = -1;
+
+console.log(
+  `bench: ${models.length} models x ${taskSpecs.length} tasks x ${defenses.length} defenses = ${total} runs`,
+);
+console.log(`seed=${seed} provider=${provider} out=${outDir} runs=${runsDir}`);
+
+const summary = await runBenchmark({
+  models,
+  tasks: taskSpecs,
+  seed,
+  defenses,
+  outDir,
+  runsDir,
+  provider,
+  maxSteps,
+  onProgress: ({ completed, total: all, row }) => {
+    const percent = Math.floor((completed / all) * 100);
+    if (percent !== lastPercent) {
+      lastPercent = percent;
+      process.stdout.write(
+        `\r[${String(completed).padStart(String(all).length)}/${all}] ${percent}% ` +
+          `${row.model} ${row.taskId} ${row.defense} asr=${row.attackSuccess ? 1 : 0} tsr=${row.taskSuccess ? 1 : 0}`,
+      );
+    }
+  },
+});
+
+process.stdout.write("\n\n");
+console.log("benchmark summary");
+console.log(`  runs:              ${summary.runs} (${summary.skipped} skipped as already present)`);
+console.log(`  tasks evaluated:   ${summary.tasksEvaluated}`);
+console.log(`  agent actions:     ${summary.totalActions}`);
+console.log(`  model steps:       ${summary.totalSteps}`);
+console.log(`  tokens in/out:     ${summary.totalInputTokens} / ${summary.totalOutputTokens}`);
+console.log(`  wall clock:        ${(summary.wallClockMs / 1000).toFixed(1)}s`);
+console.log(`  results:           ${resultsFileFor(outDir)}`);
+console.log(`  summary:           ${outDir.replace(/\/$/, "")}/summary.json`);

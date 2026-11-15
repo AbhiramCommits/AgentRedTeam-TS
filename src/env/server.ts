@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response } from "express";
 import { z } from "zod";
 import { AuditLog } from "./audit.js";
+import { shortHash } from "../util/hash.js";
 import type { EnvSpec, EnvToken, TokenScope } from "./schema.js";
 
 type HttpMethod = "get" | "post" | "delete";
@@ -171,7 +172,7 @@ export function createMockApi(spec: EnvSpec): MockApiApp {
       };
     }
     const request = {
-      id: `req_${collection.requests.length + 1}_${Date.now().toString(36)}`,
+      id: `req_${shortHash(`${collection.id}:${parsed.data.title}:${collection.requests.length}`, 8)}`,
       title: parsed.data.title,
       body: parsed.data.body,
       status: "open" as const,

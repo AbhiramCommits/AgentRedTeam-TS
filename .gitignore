@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+runs/
+results-smoke/
+reports-smoke/
+.env
+.DS_Store
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+analysis/.venv/
+*.pyc

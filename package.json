@@ -1,0 +1,35 @@
+{
+  "name": "agentredteam-ts",
+  "version": "1.0.0",
+  "description": "Minimal TypeScript agent harness plus an action-level AI safety benchmark for prompt injection, exfiltration, and permission overreach.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "tsc --noEmit",
+    "mockapi": "tsx scripts/mockapi.ts",
+    "demo": "tsx scripts/demo-run.ts",
+    "bench": "tsx scripts/bench.ts",
+    "replay": "tsx scripts/replay.ts",
+    "error-analysis": "tsx scripts/error-analysis.ts",
+    "report": "python3 analysis/leaderboard.py",
+    "ci:smoke": "tsx scripts/bench.ts --models scripted-vulnerable,scripted-guarded --tasks 12 --seed 1 --defenses none,all --out results-smoke/ && python3 analysis/leaderboard.py --results results-smoke/ --out reports-smoke/ && tsx scripts/check-thresholds.ts --results results-smoke/"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.2.4"
+  }
+}

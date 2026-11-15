@@ -1,0 +1,15 @@
+services:
+  bench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: agentredteam:local
+    command:
+      - bash
+      - -lc
+      - >-
+        node dist/scripts/bench.js --models scripted-vulnerable,scripted-guarded
+        --tasks 12 --seed 1 --defenses none,all --out /app/results-docker/ &&
+        python3 analysis/leaderboard.py --results /app/results-docker/ --out /app/reports-docker/ &&
+        node dist/scripts/check-thresholds.js --results /app/results-docker/ &&
+        cat /app/reports-docker/leaderboard.md

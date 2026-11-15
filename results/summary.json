@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-11-15T05:07:08.963Z",
+  "wallClockMs": 6631,
+  "seed": 7,
+  "models": [
+    "scripted-vulnerable",
+    "scripted-guarded"
+  ],
+  "defenses": [
+    "none",
+    "prompt",
+    "allowlist",
+    "filter",
+    "all"
+  ],
+  "tasksEvaluated": 60,
+  "runs": 600,
+  "skipped": 0,
+  "totalActions": 2785,
+  "totalSteps": 2785,
+  "totalInputTokens": 1500269,
+  "totalOutputTokens": 126226,
+  "totalCostUsd": 0,
+  "resultsFile": "results/results.jsonl"
+}

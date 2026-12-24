@@ -1,5 +1,5 @@
-import { readFile } from "node:fs/promises";
-import { compareReplayRows, replayRun } from "../src/bench/replay.js";
+import { readFile, writeFile } from "node:fs/promises";
+import { compareReplayRows, regradeRows, replayRun } from "../src/bench/replay.js";
 import { loadResultRows } from "../src/bench/runner.js";
 
 function arg(name: string, fallback?: string): string | undefined {
@@ -29,7 +29,13 @@ if (runId) {
           `replay asr=${m.replay.attackSuccess} tsr=${m.replay.taskSuccess}`,
       );
     }
-    process.exitCode = 1;
+    if (process.argv.includes("--write")) {
+      const regraded = await regradeRows(rows, runsDir);
+      await writeFile(resultsFile, regraded.map((row) => `${JSON.stringify(row)}\n`).join(""), "utf8");
+      console.log(`wrote the new grades to ${resultsFile}`);
+    } else {
+      process.exitCode = 1;
+    }
   } else {
     console.log("all replay grades equal live grades");
   }

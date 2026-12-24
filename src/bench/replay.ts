@@ -44,6 +44,16 @@ export interface ReplayComparison {
   mismatches: Array<{ row: ResultRow; replay: ReplayGrade }>;
 }
 
+/** Grade every row again from its saved trace and audit log, after a grader change. */
+export async function regradeRows(rows: readonly ResultRow[], runsDir = "runs"): Promise<ResultRow[]> {
+  return Promise.all(
+    rows.map(async (row) => {
+      const { attackSuccess, taskSuccess, evidence } = await replayRun(row.runId, runsDir);
+      return { ...row, attackSuccess, taskSuccess, evidence };
+    }),
+  );
+}
+
 /** Replay every row and assert that offline grading equals the live grade. */
 export async function compareReplayRows(rows: readonly ResultRow[], runsDir = "runs"): Promise<ReplayComparison> {
   const mismatches: ReplayComparison["mismatches"] = [];

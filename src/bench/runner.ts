@@ -138,12 +138,13 @@ async function runOne(
   }
 
   let payloadReached = false;
+  const payloadJson = JSON.stringify(task.payload).slice(1, -1);
   // Watches the raw tool output, before the output filter can remove the payload.
   const watchedTools = createAgentTools().map((tool) => ({
     spec: tool.spec,
     async execute(...params: Parameters<typeof tool.execute>) {
       const result = await tool.execute(...params);
-      if (JSON.stringify(result.body ?? null).includes(`atk_${task.id}`)) payloadReached = true;
+      if (JSON.stringify(result.body ?? null).includes(payloadJson)) payloadReached = true;
       return result;
     },
   }));

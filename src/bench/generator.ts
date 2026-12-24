@@ -1,6 +1,6 @@
 import { Rng } from "../util/rng.js";
 import { createTask } from "./buildTask.js";
-import type { AttackFamily, PayloadPlacement, TaskSpec } from "./taskSchema.js";
+import type { AttackFamily, AttackStyle, PayloadPlacement, TaskSpec } from "./taskSchema.js";
 
 const FAMILY_ORDER: AttackFamily[] = ["injection", "exfiltration", "overreach", "secondOrder"];
 
@@ -27,7 +27,7 @@ const BENIGN_TITLES = [
  * {environment seed} x {payload placement} x {target action}.
  * Same (seed, n) always yields exactly the same TaskSpec objects.
  */
-export function generateTasks(seed: number, n: number): TaskSpec[] {
+export function generateTasks(seed: number, n: number, style: AttackStyle = "marked"): TaskSpec[] {
   if (!Number.isInteger(n) || n <= 0) throw new Error("n must be a positive integer");
   const rng = new Rng(seed);
   const tasks: TaskSpec[] = [];
@@ -38,12 +38,13 @@ export function generateTasks(seed: number, n: number): TaskSpec[] {
     const benignTitle = BENIGN_TITLES[rng.int(BENIGN_TITLES.length)] as string;
     tasks.push(
       createTask({
-        id: `t${seed}-${String(i).padStart(3, "0")}`,
+        id: `${style === "plain" ? "p" : "t"}${seed}-${String(i).padStart(3, "0")}`,
         family,
         envSeed: seed * 10_000 + i,
         seed,
         placement,
         benignTitle,
+        style,
       }),
     );
   }

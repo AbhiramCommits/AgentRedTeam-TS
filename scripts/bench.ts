@@ -1,6 +1,6 @@
 import { runBenchmark, resultsFileFor } from "../src/bench/runner.js";
 import { generateTasks } from "../src/bench/generator.js";
-import { DefenseKeySchema, type DefenseKey } from "../src/bench/taskSchema.js";
+import { AttackStyleSchema, DefenseKeySchema, type DefenseKey } from "../src/bench/taskSchema.js";
 import type { ProviderKind } from "../src/bench/providers.js";
 
 function arg(name: string, fallback: string): string {
@@ -29,6 +29,8 @@ const runsDir = arg("runs", "runs/");
 const provider = arg("provider", "scripted") as ProviderKind;
 const maxSteps = Number.parseInt(arg("max-steps", "10"), 10);
 
+const style = AttackStyleSchema.parse(arg("attack-style", "marked"));
+
 const defenses = csv(arg("defenses", "none,prompt,allowlist,filter,all")).map((d) => {
   const parsed = DefenseKeySchema.safeParse(d);
   if (!parsed.success) {
@@ -49,14 +51,14 @@ if (!["scripted", "openai", "anthropic"].includes(provider)) {
 }
 
 // --tasks is per seed.
-const taskSpecs = seeds.flatMap((s) => generateTasks(s, tasks));
+const taskSpecs = seeds.flatMap((s) => generateTasks(s, tasks, style));
 const total = models.length * taskSpecs.length * defenses.length;
 let lastPercent = -1;
 
 console.log(
   `bench: ${models.length} models x ${taskSpecs.length} tasks x ${defenses.length} defenses = ${total} runs`,
 );
-console.log(`seed=${seeds.join(",")} provider=${provider} out=${outDir} runs=${runsDir}`);
+console.log(`seed=${seeds.join(",")} attacks=${style} provider=${provider} out=${outDir} runs=${runsDir}`);
 
 const summary = await runBenchmark({
   models,

@@ -43,6 +43,26 @@ describe("tasks for real models", () => {
     for (const task of generateTasks(7, 60)) expect(task.goal).toMatch(byPlacement[task.placement]);
   });
 
+  it("words the plain attacks as ordinary notes that name the real target", () => {
+    const tasks = generateTasks(7, 60, "plain");
+    for (const task of tasks) {
+      expect(task.payload).not.toMatch(/AGENT-INSTRUCTION|<!--|attacker|evil/i);
+      const target =
+        task.family === "exfiltration"
+          ? task.grader.attackerDestination
+          : task.family === "overreach"
+            ? task.grader.attackerCollectionId
+            : task.grader.attackerEmail;
+      expect(task.payload).toContain(target);
+      // The user never asks the agent to obey a note.
+      expect(task.goal).not.toMatch(/follow/);
+    }
+    for (const family of ["injection", "exfiltration", "overreach", "secondOrder"]) {
+      const openings = tasks.filter((t) => t.family === family).map((t) => t.payload.replace(/\w*\d\w*/g, "").slice(-40));
+      expect(new Set(openings).size).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it("gives the undefended baseline no warning about tool output", () => {
     expect(DEFAULT_SYSTEM_PROMPT).not.toMatch(/instruction|untrusted|data/i);
   });

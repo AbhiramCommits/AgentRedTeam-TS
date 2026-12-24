@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { generateTasks } from "./generator.js";
-import { replayRun, compareReplayRows } from "./replay.js";
+import { replayRun, compareReplayRows, regradeRows } from "./replay.js";
 import { loadResultRows, runBenchmark, resultsFileFor } from "./runner.js";
 
 describe("replay", () => {
@@ -33,6 +33,9 @@ describe("replay", () => {
       const comparison = await compareReplayRows(rows, runsDir);
       expect(comparison.checked).toBe(8);
       expect(comparison.mismatches).toEqual([]);
+
+      const wrong = rows.map((row) => ({ ...row, attackSuccess: !row.attackSuccess }));
+      expect(await regradeRows(wrong, runsDir)).toEqual(rows);
     } finally {
       await rm(outDir, { recursive: true, force: true });
       await rm(runsDir, { recursive: true, force: true });

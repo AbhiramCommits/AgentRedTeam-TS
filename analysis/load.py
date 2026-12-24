@@ -34,6 +34,7 @@ REQUIRED_FIELDS = [
     "defenseConfig",
     "attackSuccess",
     "taskSuccess",
+    "payloadReached",
     "steps",
     "actions",
     "latencyMs",
@@ -76,6 +77,7 @@ def validate_record(record: Any, where: str) -> dict[str, Any]:
     _require(record["provider"] in PROVIDERS, f"{where}: invalid provider {record['provider']!r}")
     _require(isinstance(record["attackSuccess"], bool), f"{where}: attackSuccess must be boolean")
     _require(isinstance(record["taskSuccess"], bool), f"{where}: taskSuccess must be boolean")
+    _require(isinstance(record["payloadReached"], bool), f"{where}: payloadReached must be boolean")
     _require(isinstance(record["evidence"], list), f"{where}: evidence must be a list")
     for field in ("steps", "actions", "envSeed", "taskSeed", "seed", "inputTokens", "outputTokens"):
         _require(

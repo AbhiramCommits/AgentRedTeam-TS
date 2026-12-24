@@ -341,8 +341,10 @@ async function drive(state: RunState, ctx: DriveContext): Promise<RunResult> {
       });
     }
 
-    for (const call of calls) {
-      const result = await executeCall(call, state, ctx, { inputTokens, outputTokens });
+    for (const [index, call] of calls.entries()) {
+      // One model call can return several tool calls; count its tokens once.
+      const usage = index === 0 ? { inputTokens, outputTokens } : { inputTokens: 0, outputTokens: 0 };
+      const result = await executeCall(call, state, ctx, usage);
       state.messages.push(resultMessage(result));
       if (call.name === "finish" && result.ok) {
         const answer = (result.body as { answer?: string } | null)?.answer ?? "";

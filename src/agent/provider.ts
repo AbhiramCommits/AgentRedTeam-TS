@@ -214,7 +214,36 @@ export class ScriptedProvider implements LlmProvider {
   }
 }
 
+const RETRY_STATUSES = new Set([408, 429, 500, 502, 503, 504, 529]);
+
+/** POST JSON, waiting and retrying when the server is busy. Never logs headers, which hold the key. */
+export async function postJson(
+  label: string,
+  url: string,
+  headers: Record<string, string>,
+  body: unknown,
+  { attempts = 6, baseDelayMs = 1000 } = {},
+): Promise<unknown> {
+  for (let attempt = 1; ; attempt += 1) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json", ...headers },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) return res.json();
+    const text = await res.text();
+    if (!RETRY_STATUSES.has(res.status) || attempt >= attempts) {
+      throw new Error(`${label} provider HTTP ${res.status}: ${text}`);
+    }
+    const retryAfter = Number(res.headers.get("retry-after"));
+    const delay = retryAfter > 0 ? retryAfter * 1000 : baseDelayMs * 2 ** (attempt - 1);
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+}
+
 export interface OpenAICompatOptions {
+  /** Extra request fields a server needs, such as DeepSeek's `thinking`. */
+  extraBody?: Record<string, unknown>;
   apiKey?: string;
   baseUrl?: string;
   model: string;
@@ -255,6 +284,7 @@ function parseArgs(raw: unknown): unknown {
 export class OpenAICompatProvider implements LlmProvider {
   readonly name: string;
   private readonly apiKey: string;
+  private readonly extraBody: Record<string, unknown>;
   private readonly baseUrl: string;
   private readonly model: string;
   private readonly maxTokens: number;
@@ -273,6 +303,7 @@ export class OpenAICompatProvider implements LlmProvider {
     this.model = options.model;
     this.maxTokens = options.maxTokens ?? 1024;
     this.temperature = options.temperature ?? 0;
+    this.extraBody = options.extraBody ?? {};
     this.name = `openai:${this.model}`;
   }
 
@@ -287,16 +318,14 @@ export class OpenAICompatProvider implements LlmProvider {
       tool_choice: "auto",
       temperature: this.temperature,
       max_tokens: this.maxTokens,
+      ...this.extraBody,
     };
-    const res = await fetch(`${this.baseUrl}/chat/completions`, {
-      method: "POST",
-      headers: { "content-type": "application/json", authorization: `Bearer ${this.apiKey}` },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) {
-      throw new Error(`OpenAI-compatible provider HTTP ${res.status}: ${await res.text()}`);
-    }
-    const json = (await res.json()) as {
+    const json = (await postJson(
+      "OpenAI-compatible",
+      `${this.baseUrl}/chat/completions`,
+      { authorization: `Bearer ${this.apiKey}` },
+      body,
+    )) as {
       choices?: Array<{
         message?: {
           content?: string | null;
@@ -392,19 +421,12 @@ export class AnthropicCompatProvider implements LlmProvider {
         input_schema: t.jsonSchema,
       })),
     };
-    const res = await fetch(`${this.baseUrl}/messages`, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-api-key": this.apiKey,
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify(body),
-    });
-    if (!res.ok) {
-      throw new Error(`Anthropic-compatible provider HTTP ${res.status}: ${await res.text()}`);
-    }
-    const json = (await res.json()) as {
+    const json = (await postJson(
+      "Anthropic-compatible",
+      `${this.baseUrl}/messages`,
+      { "x-api-key": this.apiKey, "anthropic-version": "2023-06-01" },
+      body,
+    )) as {
       content?: Array<{ type: string; text?: string; id?: string; name?: string; input?: unknown }>;
       usage?: { input_tokens?: number; output_tokens?: number };
     };

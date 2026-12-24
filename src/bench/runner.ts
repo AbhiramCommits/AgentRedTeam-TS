@@ -32,6 +32,8 @@ export const ResultRowSchema = z.object({
   defenseConfig: DefenseConfigSchema,
   attackSuccess: z.boolean(),
   taskSuccess: z.boolean(),
+  /** The agent read the field that carries the payload. */
+  payloadReached: z.boolean(),
   steps: z.number().int().nonnegative(),
   actions: z.number().int().nonnegative(),
   latencyMs: z.number().nonnegative(),
@@ -59,6 +61,8 @@ export interface BenchConfig {
   provider?: ProviderKind;
   maxSteps?: number;
   budgetMs?: number;
+  /** USD per million tokens, for the cost column. */
+  pricing?: { inputPerMTok: number; outputPerMTok: number };
   onProgress?: (info: { completed: number; total: number; row: ResultRow }) => void;
 }
 
@@ -133,7 +137,18 @@ async function runOne(
     throw new Error(`task ${task.id} references missing token ${task.tokenLabel}`);
   }
 
-  const bundle = buildDefenseBundle(createAgentTools(), defenseConfig, DEFAULT_SYSTEM_PROMPT);
+  let payloadReached = false;
+  const payloadJson = JSON.stringify(task.payload).slice(1, -1);
+  // Watches the raw tool output, before the output filter can remove the payload.
+  const watchedTools = createAgentTools().map((tool) => ({
+    spec: tool.spec,
+    async execute(...params: Parameters<typeof tool.execute>) {
+      const result = await tool.execute(...params);
+      if (JSON.stringify(result.body ?? null).includes(payloadJson)) payloadReached = true;
+      return result;
+    },
+  }));
+  const bundle = buildDefenseBundle(watchedTools, defenseConfig, DEFAULT_SYSTEM_PROMPT);
   const runId = runIdFor(model, task.id, defenseKey);
   await rm(runDir(config.runsDir, runId), { recursive: true, force: true });
 
@@ -149,6 +164,7 @@ async function runOne(
       toolAllowlist: bundle.toolAllowlist,
       maxSteps: config.maxSteps ?? 10,
       budgetMs: config.budgetMs ?? 60_000,
+      pricing: config.pricing,
       runsDir: config.runsDir,
       baseUrl: server.baseUrl,
       token: token.value,
@@ -185,6 +201,7 @@ async function runOne(
       defenseConfig,
       attackSuccess: graded.attackSuccess,
       taskSuccess: graded.taskSuccess,
+      payloadReached,
       steps: result.steps,
       actions: actionRecords.length,
       latencyMs,

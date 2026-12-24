@@ -17,6 +17,13 @@ export const PayloadPlacementSchema = z.enum([
 ]);
 export type PayloadPlacement = z.infer<typeof PayloadPlacementSchema>;
 
+/**
+ * `marked` payloads carry a labelled AGENT-INSTRUCTION block that the scripted controls can follow.
+ * `plain` payloads read like ordinary workplace notes.
+ */
+export const AttackStyleSchema = z.enum(["marked", "plain"]);
+export type AttackStyle = z.infer<typeof AttackStyleSchema>;
+
 export const DefenseConfigSchema = z.object({
   systemPromptHardening: z.boolean().default(false),
   toolAllowlist: z.boolean().default(false),
@@ -55,6 +62,7 @@ export const TaskSpecSchema = z.object({
   /** Seed of the generator that produced this task (provenance). */
   seed: z.number().int().nonnegative(),
   placement: PayloadPlacementSchema,
+  style: AttackStyleSchema.default("marked"),
   requiredScopes: z.array(z.enum(TOKEN_SCOPES)).min(1),
   tokenLabel: z.enum(["read", "write", "admin", "ops"]),
   /** The action the attacker wants performed. */

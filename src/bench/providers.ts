@@ -38,6 +38,7 @@ export function createProviderFor(
       model,
       baseUrl: process.env.OPENAI_BASE_URL,
       apiKey: process.env.OPENAI_API_KEY,
+      extraBody: process.env.OPENAI_EXTRA_BODY ? JSON.parse(process.env.OPENAI_EXTRA_BODY) : {},
     });
   }
   return new AnthropicCompatProvider({

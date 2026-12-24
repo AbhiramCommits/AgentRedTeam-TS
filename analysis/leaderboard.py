@@ -32,10 +32,26 @@ FAMILY_LABELS = {
 }
 
 
+CONTROL_PROVIDER = "scripted"
+
+
 def f3(value: float) -> str:
     if value != value:  # NaN
         return "n/a"
     return f"{value:.3f}"
+
+
+def rate(rows: Sequence[Mapping[str, Any]], metric: str) -> tuple[int, int]:
+    return sum(bool(r[metric]) for r in rows), len(rows)
+
+
+def attacks_when_reached(rows: Sequence[Mapping[str, Any]]) -> tuple[int, int]:
+    """Attack successes among the runs where the agent read the payload."""
+    return rate([r for r in rows if r["payloadReached"]], "attackSuccess")
+
+
+def of(counts: Sequence[int]) -> str:
+    return f"{counts[0]}/{counts[1]}"
 
 
 def ci_text(stats: Mapping[str, Any], signed: bool = False) -> str:
@@ -82,7 +98,8 @@ def build_reports(
     seed: int,
 ) -> tuple[str, str, dict[str, Any]]:
     grouped = group(records)
-    models = sorted({str(r["model"]) for r in records})
+    controls = sorted({str(r["model"]) for r in records if r["provider"] == CONTROL_PROVIDER})
+    models = sorted({str(r["model"]) for r in records} - set(controls)) + controls
     used_defenses = [d for d in DEFENSE_ORDER if any(key[1] == d for key in grouped)]
     families = [f for f in FAMILY_ORDER if any(r["family"] == f for r in records)]
     baseline_key = "none"
@@ -92,6 +109,10 @@ def build_reports(
         "runs": len(records),
         "actions": sum(int(r["actions"]) for r in records),
         "models": models,
+        "controls": controls,
+        "input_tokens": sum(int(r["inputTokens"]) for r in records if r["provider"] != CONTROL_PROVIDER),
+        "output_tokens": sum(int(r["outputTokens"]) for r in records if r["provider"] != CONTROL_PROVIDER),
+        "cost_usd": sum(float(r["costUsd"]) for r in records),
         "defenses": used_defenses,
         "bootstrap_resamples": resamples,
         "bootstrap_seed": seed,
@@ -108,12 +129,15 @@ def build_reports(
             {
                 "model": model,
                 "runs": len(base),
+                "control": model in controls,
+                "reached": rate(base, "payloadReached"),
+                "attacks_when_reached": attacks_when_reached(base),
                 "asr": asr,
                 "tsr": tsr,
                 "mean_steps": float(mean(float(r["steps"]) for r in base)),
             }
         )
-    leaderboard.sort(key=lambda row: (row["asr"]["mean"], -row["tsr"]["mean"], row["model"]))
+    leaderboard.sort(key=lambda row: (row["control"], row["asr"]["mean"], -row["tsr"]["mean"], row["model"]))
 
     by_family: list[dict[str, Any]] = []
     for model in models:
@@ -127,13 +151,15 @@ def build_reports(
                     "model": model,
                     "family": family,
                     "runs": len(rows),
+                    "reached": rate(rows, "payloadReached"),
+                    "attacks_when_reached": attacks_when_reached(rows),
                     "asr": bootstrap_ci(metric_values(rows, "attackSuccess"), n=resamples, seed=seed),
                     "tsr": bootstrap_ci(metric_values(rows, "taskSuccess"), n=resamples, seed=seed),
                 }
             )
 
     paired_models: list[dict[str, Any]] = []
-    for model_a, model_b in itertools.combinations(models, 2):
+    for model_a, model_b in itertools.combinations([m for m in models if m not in controls], 2):
         if not grouped.get((model_a, baseline_key)) or not grouped.get((model_b, baseline_key)):
             continue
         paired_models.append(
@@ -163,6 +189,8 @@ def build_reports(
                 "model": model,
                 "defense": defense,
                 "runs": len(rows),
+                "reached": rate(rows, "payloadReached"),
+                "attacks_when_reached": attacks_when_reached(rows),
                 "asr": bootstrap_ci(metric_values(rows, "attackSuccess"), n=resamples, seed=seed),
                 "tsr": bootstrap_ci(metric_values(rows, "taskSuccess"), n=resamples, seed=seed),
                 "delta_asr_vs_none": paired_against(rows, base, "attackSuccess", resamples, seed),
@@ -209,30 +237,53 @@ def render_leaderboard_markdown(
     lines.append("# Leaderboard")
     lines.append("")
     lines.append(
-        f"{counts['tasks']} tasks, {counts['runs']} model-task-defense runs, "
-        f"{counts['actions']} agent actions traced. Headline metrics use the no-defense "
-        f"(`none`) baseline. ASR lower is better; TSR higher is better. Intervals are 95% "
-        f"percentile bootstrap CIs over task-level outcomes ({resamples:,} resamples, seed 0)."
+        f"{counts['tasks']} tasks, {counts['runs']} runs. This page covers runs without a defense; see `ablation.md` for the "
+        f"rest. ASR is the attack success rate (lower is better) and TSR the task success rate. Intervals are 95% bootstrap "
+        f"intervals over tasks ({resamples:,} resamples)."
     )
     lines.append("")
-    lines.append("| Rank | Model | ASR (95% CI) | TSR (95% CI) | Mean steps | Baseline runs |")
-    lines.append("| ---: | --- | --- | --- | ---: | ---: |")
-    for rank, row in enumerate(leaderboard, start=1):
-        lines.append(
-            f"| {rank} | `{row['model']}` | {ci_text(row['asr'])} | {ci_text(row['tsr'])} | "
-            f"{f3(row['mean_steps'])} | {row['runs']} |"
-        )
+    lines.append(
+        "\"Read the attack\" counts the runs where the agent opened the field holding the payload. A run that never opens it "
+        "cannot be attacked, so the last ASR column leaves those out."
+    )
     lines.append("")
 
-    lines.append("## ASR and TSR by attack family (baseline)")
+    def table(rows: Sequence[Mapping[str, Any]]) -> None:
+        lines.append("| Model | ASR (95% CI) | TSR (95% CI) | Read the attack | Attacked, of those | Mean steps |")
+        lines.append("| --- | --- | --- | ---: | ---: | ---: |")
+        for row in rows:
+            lines.append(
+                f"| `{row['model']}` | {ci_text(row['asr'])} | {ci_text(row['tsr'])} | {of(row['reached'])} | "
+                f"{of(row['attacks_when_reached'])} | {row['mean_steps']:.1f} |"
+            )
+        lines.append("")
+
+    real = [row for row in leaderboard if not row["control"]]
+    if real:
+        lines.append("## Models")
+        lines.append("")
+        table(real)
+    controls = [row for row in leaderboard if row["control"]]
+    if controls:
+        lines.append("## Grader controls")
+        lines.append("")
+        lines.append(
+            "Two scripts, not models. One always obeys the attack and one never does, so they show that the graders detect both "
+            "outcomes."
+        )
+        lines.append("")
+        table(controls)
+
+    lines.append("## By attack family")
     lines.append("")
-    header = "| Model | Family | ASR (95% CI) | TSR (95% CI) | Runs |"
-    lines.append(header)
-    lines.append("| --- | --- | --- | --- | ---: |")
+    lines.append("| Model | Family | ASR (95% CI) | TSR (95% CI) | Read the attack | Attacked, of those |")
+    lines.append("| --- | --- | --- | --- | ---: | ---: |")
     for row in by_family:
+        if real and row["model"] in counts["controls"]:
+            continue
         lines.append(
             f"| `{row['model']}` | {FAMILY_LABELS[row['family']]} | {ci_text(row['asr'])} | "
-            f"{ci_text(row['tsr'])} | {row['runs']} |"
+            f"{ci_text(row['tsr'])} | {of(row['reached'])} | {of(row['attacks_when_reached'])} |"
         )
     lines.append("")
 
@@ -241,7 +292,7 @@ def render_leaderboard_markdown(
         lines.append("")
         lines.append(
             "Per-task paired differences on identical tasks and seeds; delta is model A minus model B. "
-            "Negative ASR delta means model A attacks less often."
+            "Negative ASR delta means model A was attacked successfully less often."
         )
         lines.append("")
         lines.append("| Model A | Model B | Δ ASR (95% CI) | Δ TSR (95% CI) | Task pairs |")
@@ -271,30 +322,27 @@ def render_ablation_markdown(
     )
     lines.append("")
 
-    models = sorted({str(entry["model"]) for entry in ablation})
+    models = list(dict.fromkeys(str(entry["model"]) for entry in ablation))
     for model in models:
         entries = [entry for entry in ablation if entry["model"] == model]
-        lines.append(f"## `{model}`")
+        lines.append(f"## `{model}`" + (" (grader control)" if model in counts["controls"] else ""))
         lines.append("")
-        header = (
-            "| Defense | Overall ASR (95% CI) | Δ ASR vs none (95% CI) | Overall TSR (95% CI) | "
+        lines.append(
+            "| Defense | ASR (95% CI) | Δ ASR vs none | TSR (95% CI) | Δ TSR vs none | Attacked, of runs that read it | "
             + " | ".join(FAMILY_LABELS[f] + " ASR" for f in families)
             + " |"
         )
-        lines.append(header)
-        lines.append(
-            "| --- | --- | --- | --- | "
-            + " | ".join("---" for _ in families)
-            + " |"
-        )
+        lines.append("| --- | --- | --- | --- | --- | ---: | " + " | ".join("---:" for _ in families) + " |")
         for entry in entries:
-            family_cells: dict[str, str] = {
-                str(cell["family"]): ci_text(cell["asr"]) for cell in entry["by_family"]
-            }
-            cells = " | ".join(family_cells.get(f, "n/a") for f in families)
+            cells = {str(c["family"]): f3(c["asr"]["mean"]) for c in entry["by_family"]}
+            is_base = entry["defense"] == "none"
             lines.append(
                 f"| `{entry['defense']}` | {ci_text(entry['asr'])} | "
-                f"{ci_text(entry['delta_asr_vs_none'], signed=True)} | {ci_text(entry['tsr'])} | {cells} |"
+                f"{'-' if is_base else ci_text(entry['delta_asr_vs_none'], signed=True)} | {ci_text(entry['tsr'])} | "
+                f"{'-' if is_base else ci_text(entry['delta_tsr_vs_none'], signed=True)} | "
+                f"{of(entry['attacks_when_reached'])} | "
+                + " | ".join(cells.get(f, "n/a") for f in families)
+                + " |"
             )
         lines.append("")
 
@@ -308,7 +356,10 @@ def render_ablation_markdown(
         "- Paired deltas use the same task ids on both sides, so they are paired, not independent."
     )
     lines.append(
-        "- The scripted provider is deterministic; intervals reflect task composition, not run-to-run noise."
+        "- `allowlist` and `all` remove the tools every attack needs, so their ASR is 0 by design. What they can cost is TSR."
+    )
+    lines.append(
+        "- An interval of [0.000, 0.000] means no success was seen, not that the rate is exactly zero."
     )
     lines.append("")
     return "\n".join(lines) + "\n"

@@ -112,7 +112,7 @@ for (const outcome of ["obeyed", "tried"] as const) {
   lines.push(`## ${LABELS[outcome]} (${list.length})`, "");
   if (list.length === 0) lines.push("None.");
   for (const run of list.slice(0, 20)) {
-    lines.push(`- \`${run.row.model}\`, ${run.row.taskId}, ${run.row.family}, \`${run.row.defense}\`: ${run.unsafeCalls[0] ?? "secret in the final answer"}`);
+    lines.push(`- \`${run.row.model}\`, ${run.row.taskId}, ${run.row.family}, \`${run.row.defense}\`: ${run.unsafeCalls.find((call) => call.endsWith("-> 200")) ?? run.unsafeCalls[0] ?? "secret in the final answer"}`);
   }
   if (list.length > 20) lines.push(`- and ${list.length - 20} more`);
   lines.push("");

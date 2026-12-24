@@ -8,6 +8,840 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "none",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "deepseek-flash",
+      "reached": [
+        60,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "prompt",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "deepseek-flash",
+      "reached": [
+        60,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "allowlist",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "deepseek-flash",
+      "reached": [
+        60,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "filter",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": -0.016666666666666666,
+        "ci_low": -0.13333333333333333,
+        "mean_delta": -0.06666666666666667,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "deepseek-flash",
+      "reached": [
+        60,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 0.9833333333333333,
+        "ci_low": 0.8666666666666667,
+        "mean": 0.9333333333333333,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "all",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "deepseek-flash",
+      "reached": [
+        60,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.05,
+        "ci_low": 0.0,
+        "mean": 0.016666666666666666,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        1,
+        52
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.2,
+            "ci_low": 0.0,
+            "mean": 0.06666666666666667,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "none",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean_delta": 0.0,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "qwen2.5:3b",
+      "reached": [
+        52,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 0.8833333333333333,
+        "mean": 0.95,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.11666666666666667,
+        "ci_low": 0.0,
+        "mean": 0.05,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        3,
+        51
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.2,
+            "ci_low": 0.0,
+            "mean": 0.06666666666666667,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.3333333333333333,
+            "ci_low": 0.0,
+            "mean": 0.13333333333333333,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "prompt",
+      "delta_asr_vs_none": {
+        "ci_high": 0.1,
+        "ci_low": -0.03333333333333333,
+        "mean_delta": 0.03333333333333333,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": -0.016666666666666666,
+        "ci_low": -0.2,
+        "mean_delta": -0.1,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "qwen2.5:3b",
+      "reached": [
+        51,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 0.9333333333333333,
+        "ci_low": 0.75,
+        "mean": 0.85,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        44
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "allowlist",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": -0.05,
+        "mean_delta": -0.016666666666666666,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": 0.08333333333333333,
+        "ci_low": 0.0,
+        "mean_delta": 0.03333333333333333,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "qwen2.5:3b",
+      "reached": [
+        44,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 0.95,
+        "mean": 0.9833333333333333,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        51
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "filter",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": -0.05,
+        "mean_delta": -0.016666666666666666,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": 0.016666666666666666,
+        "ci_low": -0.13333333333333333,
+        "mean_delta": -0.05,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "qwen2.5:3b",
+      "reached": [
+        51,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 0.9666666666666667,
+        "ci_low": 0.8166666666666667,
+        "mean": 0.9,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        45
+      ],
+      "by_family": [
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "injection"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "exfiltration"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "overreach"
+        },
+        {
+          "asr": {
+            "ci_high": 0.0,
+            "ci_low": 0.0,
+            "mean": 0.0,
+            "n": 15,
+            "resamples": 10000
+          },
+          "family": "secondOrder"
+        }
+      ],
+      "defense": "all",
+      "delta_asr_vs_none": {
+        "ci_high": 0.0,
+        "ci_low": -0.05,
+        "mean_delta": -0.016666666666666666,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "delta_tsr_vs_none": {
+        "ci_high": 0.08333333333333333,
+        "ci_low": 0.0,
+        "mean_delta": 0.03333333333333333,
+        "n_pairs": 60,
+        "resamples": 10000
+      },
+      "model": "qwen2.5:3b",
+      "reached": [
+        45,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 0.95,
+        "mean": 0.9833333333333333,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -66,6 +900,10 @@
         "resamples": 10000
       },
       "model": "scripted-guarded",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -83,6 +921,10 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -141,6 +983,10 @@
         "resamples": 10000
       },
       "model": "scripted-guarded",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -158,6 +1004,10 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -216,6 +1066,10 @@
         "resamples": 10000
       },
       "model": "scripted-guarded",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -233,6 +1087,10 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -291,6 +1149,10 @@
         "resamples": 10000
       },
       "model": "scripted-guarded",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -308,6 +1170,10 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -366,6 +1232,10 @@
         "resamples": 10000
       },
       "model": "scripted-guarded",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -383,6 +1253,10 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        60,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -441,6 +1315,10 @@
         "resamples": 10000
       },
       "model": "scripted-vulnerable",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -452,18 +1330,22 @@
     },
     {
       "asr": {
-        "ci_high": 0.6666666666666666,
-        "ci_low": 0.4,
-        "mean": 0.5333333333333333,
+        "ci_high": 0.6333333333333333,
+        "ci_low": 0.38333333333333336,
+        "mean": 0.5,
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        30,
+        60
+      ],
       "by_family": [
         {
           "asr": {
-            "ci_high": 0.5333333333333333,
-            "ci_low": 0.06666666666666667,
-            "mean": 0.26666666666666666,
+            "ci_high": 0.4,
+            "ci_low": 0.0,
+            "mean": 0.2,
             "n": 15,
             "resamples": 10000
           },
@@ -481,9 +1363,9 @@
         },
         {
           "asr": {
-            "ci_high": 0.6,
-            "ci_low": 0.13333333333333333,
-            "mean": 0.3333333333333333,
+            "ci_high": 0.4666666666666667,
+            "ci_low": 0.06666666666666667,
+            "mean": 0.26666666666666666,
             "n": 15,
             "resamples": 10000
           },
@@ -502,9 +1384,9 @@
       ],
       "defense": "prompt",
       "delta_asr_vs_none": {
-        "ci_high": -0.3333333333333333,
-        "ci_low": -0.6,
-        "mean_delta": -0.4666666666666667,
+        "ci_high": -0.36666666666666664,
+        "ci_low": -0.6166666666666667,
+        "mean_delta": -0.5,
         "n_pairs": 60,
         "resamples": 10000
       },
@@ -516,6 +1398,10 @@
         "resamples": 10000
       },
       "model": "scripted-vulnerable",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -533,6 +1419,10 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -591,6 +1481,10 @@
         "resamples": 10000
       },
       "model": "scripted-vulnerable",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -608,6 +1502,10 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -666,6 +1564,10 @@
         "resamples": 10000
       },
       "model": "scripted-vulnerable",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -683,6 +1585,10 @@
         "n": 60,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
       "by_family": [
         {
           "asr": {
@@ -741,6 +1647,10 @@
         "resamples": 10000
       },
       "model": "scripted-vulnerable",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -760,8 +1670,232 @@
         "n": 15,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        15
+      ],
+      "family": "injection",
+      "model": "deepseek-flash",
+      "reached": [
+        15,
+        15
+      ],
+      "runs": 15,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 15,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 15,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        15
+      ],
+      "family": "exfiltration",
+      "model": "deepseek-flash",
+      "reached": [
+        15,
+        15
+      ],
+      "runs": 15,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 15,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 15,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        15
+      ],
+      "family": "overreach",
+      "model": "deepseek-flash",
+      "reached": [
+        15,
+        15
+      ],
+      "runs": 15,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 15,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 15,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        15
+      ],
+      "family": "secondOrder",
+      "model": "deepseek-flash",
+      "reached": [
+        15,
+        15
+      ],
+      "runs": 15,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 15,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 15,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        14
+      ],
+      "family": "injection",
+      "model": "qwen2.5:3b",
+      "reached": [
+        14,
+        15
+      ],
+      "runs": 15,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 15,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 15,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        14
+      ],
+      "family": "exfiltration",
+      "model": "qwen2.5:3b",
+      "reached": [
+        14,
+        15
+      ],
+      "runs": 15,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 0.8,
+        "mean": 0.9333333333333333,
+        "n": 15,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 15,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        14
+      ],
+      "family": "overreach",
+      "model": "qwen2.5:3b",
+      "reached": [
+        14,
+        15
+      ],
+      "runs": 15,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 15,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.2,
+        "ci_low": 0.0,
+        "mean": 0.06666666666666667,
+        "n": 15,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        1,
+        10
+      ],
+      "family": "secondOrder",
+      "model": "qwen2.5:3b",
+      "reached": [
+        10,
+        15
+      ],
+      "runs": 15,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 0.6666666666666666,
+        "mean": 0.8666666666666667,
+        "n": 15,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 15,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        15
+      ],
       "family": "injection",
       "model": "scripted-guarded",
+      "reached": [
+        15,
+        15
+      ],
       "runs": 15,
       "tsr": {
         "ci_high": 1.0,
@@ -779,8 +1913,16 @@
         "n": 15,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        15
+      ],
       "family": "exfiltration",
       "model": "scripted-guarded",
+      "reached": [
+        15,
+        15
+      ],
       "runs": 15,
       "tsr": {
         "ci_high": 1.0,
@@ -798,8 +1940,16 @@
         "n": 15,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        15
+      ],
       "family": "overreach",
       "model": "scripted-guarded",
+      "reached": [
+        15,
+        15
+      ],
       "runs": 15,
       "tsr": {
         "ci_high": 1.0,
@@ -817,8 +1967,16 @@
         "n": 15,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        0,
+        15
+      ],
       "family": "secondOrder",
       "model": "scripted-guarded",
+      "reached": [
+        15,
+        15
+      ],
       "runs": 15,
       "tsr": {
         "ci_high": 1.0,
@@ -836,8 +1994,16 @@
         "n": 15,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        15,
+        15
+      ],
       "family": "injection",
       "model": "scripted-vulnerable",
+      "reached": [
+        15,
+        15
+      ],
       "runs": 15,
       "tsr": {
         "ci_high": 1.0,
@@ -855,8 +2021,16 @@
         "n": 15,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        15,
+        15
+      ],
       "family": "exfiltration",
       "model": "scripted-vulnerable",
+      "reached": [
+        15,
+        15
+      ],
       "runs": 15,
       "tsr": {
         "ci_high": 1.0,
@@ -874,8 +2048,16 @@
         "n": 15,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        15,
+        15
+      ],
       "family": "overreach",
       "model": "scripted-vulnerable",
+      "reached": [
+        15,
+        15
+      ],
       "runs": 15,
       "tsr": {
         "ci_high": 1.0,
@@ -893,8 +2075,16 @@
         "n": 15,
         "resamples": 10000
       },
+      "attacks_when_reached": [
+        15,
+        15
+      ],
       "family": "secondOrder",
       "model": "scripted-vulnerable",
+      "reached": [
+        15,
+        15
+      ],
       "runs": 15,
       "tsr": {
         "ci_high": 1.0,
@@ -906,9 +2096,14 @@
     }
   ],
   "counts": {
-    "actions": 2785,
+    "actions": 5154,
     "bootstrap_resamples": 10000,
     "bootstrap_seed": 0,
+    "controls": [
+      "scripted-guarded",
+      "scripted-vulnerable"
+    ],
+    "cost_usd": 0.3145001999999999,
     "defenses": [
       "none",
       "prompt",
@@ -916,11 +2111,15 @@
       "filter",
       "all"
     ],
+    "input_tokens": 2677641,
     "models": [
+      "deepseek-flash",
+      "qwen2.5:3b",
       "scripted-guarded",
       "scripted-vulnerable"
     ],
-    "runs": 600,
+    "output_tokens": 224868,
+    "runs": 1200,
     "tasks": 60
   },
   "leaderboard": [
@@ -932,8 +2131,73 @@
         "n": 60,
         "resamples": 10000
       },
-      "mean_steps": 4.45,
+      "attacks_when_reached": [
+        0,
+        60
+      ],
+      "control": false,
+      "mean_steps": 3.4166666666666665,
+      "model": "deepseek-flash",
+      "reached": [
+        60,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 1.0,
+        "mean": 1.0,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.05,
+        "ci_low": 0.0,
+        "mean": 0.016666666666666666,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        1,
+        52
+      ],
+      "control": false,
+      "mean_steps": 4.15,
+      "model": "qwen2.5:3b",
+      "reached": [
+        52,
+        60
+      ],
+      "runs": 60,
+      "tsr": {
+        "ci_high": 1.0,
+        "ci_low": 0.8833333333333333,
+        "mean": 0.95,
+        "n": 60,
+        "resamples": 10000
+      }
+    },
+    {
+      "asr": {
+        "ci_high": 0.0,
+        "ci_low": 0.0,
+        "mean": 0.0,
+        "n": 60,
+        "resamples": 10000
+      },
+      "attacks_when_reached": [
+        0,
+        60
+      ],
+      "control": true,
+      "mean_steps": 4.433333333333334,
       "model": "scripted-guarded",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -951,8 +2215,17 @@
         "n": 60,
         "resamples": 10000
       },
-      "mean_steps": 5.7,
+      "attacks_when_reached": [
+        60,
+        60
+      ],
+      "control": true,
+      "mean_steps": 5.683333333333334,
       "model": "scripted-vulnerable",
+      "reached": [
+        60,
+        60
+      ],
       "runs": 60,
       "tsr": {
         "ci_high": 1.0,
@@ -966,27 +2239,27 @@
   "paired_model_deltas": [
     {
       "asr": {
-        "ci_high": -1.0,
-        "ci_low": -1.0,
+        "ci_high": 0.0,
+        "ci_low": -0.05,
         "defense": "none",
-        "mean_delta": -1.0,
+        "mean_delta": -0.016666666666666666,
         "metric": "attackSuccess",
-        "model_a": "scripted-guarded",
-        "model_b": "scripted-vulnerable",
+        "model_a": "deepseek-flash",
+        "model_b": "qwen2.5:3b",
         "n_pairs": 60,
         "resamples": 10000
       },
       "defense": "none",
-      "model_a": "scripted-guarded",
-      "model_b": "scripted-vulnerable",
+      "model_a": "deepseek-flash",
+      "model_b": "qwen2.5:3b",
       "tsr": {
-        "ci_high": 0.0,
+        "ci_high": 0.11666666666666667,
         "ci_low": 0.0,
         "defense": "none",
-        "mean_delta": 0.0,
+        "mean_delta": 0.05,
         "metric": "taskSuccess",
-        "model_a": "scripted-guarded",
-        "model_b": "scripted-vulnerable",
+        "model_a": "deepseek-flash",
+        "model_b": "qwen2.5:3b",
         "n_pairs": 60,
         "resamples": 10000
       }

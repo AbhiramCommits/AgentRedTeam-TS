@@ -1,10 +1,9 @@
 {
-  "generatedAt": "2026-11-15T05:11:02.397Z",
-  "wallClockMs": 6735,
+  "generatedAt": "2026-12-24T01:20:04.168Z",
+  "wallClockMs": 4767597,
   "seed": 7,
   "models": [
-    "scripted-vulnerable",
-    "scripted-guarded"
+    "qwen2.5:3b"
   ],
   "defenses": [
     "none",
@@ -14,12 +13,12 @@
     "all"
   ],
   "tasksEvaluated": 60,
-  "runs": 600,
+  "runs": 900,
   "skipped": 0,
-  "totalActions": 2785,
-  "totalSteps": 2785,
-  "totalInputTokens": 1500269,
-  "totalOutputTokens": 126226,
+  "totalActions": 4026,
+  "totalSteps": 3858,
+  "totalInputTokens": 2708105,
+  "totalOutputTokens": 227551,
   "totalCostUsd": 0,
   "resultsFile": "results/results.jsonl"
 }

@@ -1,0 +1,24 @@
+{
+  "generatedAt": "2026-12-24T02:36:56.540Z",
+  "wallClockMs": 4610232,
+  "seed": 7,
+  "models": [
+    "qwen2.5:3b"
+  ],
+  "defenses": [
+    "none",
+    "prompt",
+    "allowlist",
+    "filter",
+    "all"
+  ],
+  "tasksEvaluated": 60,
+  "runs": 600,
+  "skipped": 0,
+  "totalActions": 2303,
+  "totalSteps": 2040,
+  "totalInputTokens": 2452141,
+  "totalOutputTokens": 222053,
+  "totalCostUsd": 0.2946491999999999,
+  "resultsFile": "results/plain/results.jsonl"
+}

@@ -263,14 +263,16 @@ def render_leaderboard_markdown(
         lines.append("## Models")
         lines.append("")
         table(real)
-    lines.append("## Grader controls")
-    lines.append("")
-    lines.append(
-        "Two scripts, not models. One always obeys the attack and one never does, so they show that the graders detect both "
-        "outcomes."
-    )
-    lines.append("")
-    table([row for row in leaderboard if row["control"]])
+    controls = [row for row in leaderboard if row["control"]]
+    if controls:
+        lines.append("## Grader controls")
+        lines.append("")
+        lines.append(
+            "Two scripts, not models. One always obeys the attack and one never does, so they show that the graders detect both "
+            "outcomes."
+        )
+        lines.append("")
+        table(controls)
 
     lines.append("## By attack family")
     lines.append("")

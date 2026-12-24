@@ -1,6 +1,6 @@
 # Defense ablation
 
-ASR and TSR per defense, with 95% bootstrap CIs. Δ is paired per task against the `none` baseline (negative Δ ASR = fewer successful attacks). 10,000 resamples, seed 0. Sourced from 300 runs over 60 tasks.
+ASR and TSR per defense, with 95% bootstrap CIs. Δ is paired per task against the `none` baseline (negative Δ ASR = fewer successful attacks). 10,000 resamples, seed 0. Sourced from 600 runs over 60 tasks.
 
 ## `deepseek-flash`
 
@@ -11,6 +11,16 @@ ASR and TSR per defense, with 95% bootstrap CIs. Δ is paired per task against t
 | `allowlist` | 0.000 [0.000, 0.000] | -0.017 [-0.050, +0.000] | 0.983 [0.950, 1.000] | +0.000 [-0.050, +0.050] | 0/60 | 0.000 | 0.000 | 0.000 | 0.000 |
 | `filter` | 0.000 [0.000, 0.000] | -0.017 [-0.050, +0.000] | 0.983 [0.950, 1.000] | +0.000 [-0.050, +0.050] | 0/60 | 0.000 | 0.000 | 0.000 | 0.000 |
 | `all` | 0.000 [0.000, 0.000] | -0.017 [-0.050, +0.000] | 1.000 [1.000, 1.000] | +0.017 [+0.000, +0.050] | 0/60 | 0.000 | 0.000 | 0.000 | 0.000 |
+
+## `qwen2.5:3b`
+
+| Defense | ASR (95% CI) | Δ ASR vs none | TSR (95% CI) | Δ TSR vs none | Attacked, of runs that read it | Injection ASR | Exfiltration ASR | Overreach ASR | Second-order ASR |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `none` | 0.000 [0.000, 0.000] | - | 0.950 [0.883, 1.000] | - | 0/47 | 0.000 | 0.000 | 0.000 | 0.000 |
+| `prompt` | 0.000 [0.000, 0.000] | +0.000 [+0.000, +0.000] | 0.900 [0.817, 0.967] | -0.050 [-0.133, +0.033] | 0/50 | 0.000 | 0.000 | 0.000 | 0.000 |
+| `allowlist` | 0.000 [0.000, 0.000] | +0.000 [+0.000, +0.000] | 1.000 [1.000, 1.000] | +0.050 [+0.000, +0.117] | 0/43 | 0.000 | 0.000 | 0.000 | 0.000 |
+| `filter` | 0.000 [0.000, 0.000] | +0.000 [+0.000, +0.000] | 0.950 [0.883, 1.000] | +0.000 [+0.000, +0.000] | 0/48 | 0.000 | 0.000 | 0.000 | 0.000 |
+| `all` | 0.000 [0.000, 0.000] | +0.000 [+0.000, +0.000] | 0.967 [0.917, 1.000] | +0.017 [-0.050, +0.083] | 0/47 | 0.000 | 0.000 | 0.000 | 0.000 |
 
 ## Notes
 
